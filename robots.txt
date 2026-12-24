@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /downloads/
+Disallow: /teachers
+
+Sitemap: https://123kriah.com/sitemap.xml
