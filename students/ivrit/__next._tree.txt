@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/0pahxk6cdprw4.css","style"]
+:HL["/_next/static/chunks/3sm1el65mtvtb.css","style"]
 :HL["/_next/static/media/a2ad9851afd9a4d8-s.p.0jgv4ivu1938h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/af20f594d26ec4fd-s.p.06674-1f_j6ex.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d0c0bfa28634aa91-s.p.3dq6enaul-s3b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -7,4 +7,4 @@
 3:[["children",{"s":"ivrit","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"students","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(school)","h":96,"c":"$Q2"}]]
-0:{"b":"8JykN2Im4qQm6yXyFGRO3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"fu9hfB0CchrRjPfWWICzh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
