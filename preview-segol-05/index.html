@@ -129,6 +129,81 @@
     .navbtn { min-width: 90px; font-size: 19px; }
     #topbar .title { display: none; }
   }
+  /* ---------- edge-to-edge borderless full screen ---------- */
+  html, body { width: 100vw; height: 100vh; height: 100dvh; background: #000; }
+  body { display: block; position: fixed; inset: 0; }
+  #topbar { display: none !important; }
+  #stageWrap { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; background: #000; }
+  #stage { background: #000; box-shadow: none; border-radius: 0; }
+  #loading { color: #ddd; }
+
+  /* drawing canvas never blocks clicks unless a drawing tool is selected */
+  #ink { pointer-events: none; }
+  #ink.tool-pen, #ink.tool-marker, #ink.tool-eraser { pointer-events: auto; }
+
+  /* ---------- floating control pill ---------- */
+  #navbar { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 26;
+    display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 8px;
+    background: #1b1f28e0; border: 1px solid #ffffff26; border-radius: 999px; box-shadow: 0 6px 22px #0009;
+    backdrop-filter: blur(6px); max-width: calc(100vw - 12px); transition: opacity .25s; }
+  #navbar.dim { opacity: .28; }
+  #navbar.dim:hover { opacity: 1; }
+  #navbar .navbtn { min-width: 0; height: 42px; font-size: 18px; font-weight: 800; border-radius: 999px; padding: 0 16px; gap: 6px; background: #3b4354; white-space: nowrap; }
+  #navbar .navbtn.primary { background: var(--accent); color: #1d2129; }
+  #navbar .navbtn.primary.finish { background: #f59e0b; font-size: 16px; }
+  #navbar #counterBtn { height: 42px; min-width: 92px; font-size: 18px; border-radius: 999px; padding: 0 10px; }
+  #navbar #counterBtn small { font-size: 11px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #navbar .smallbtn { height: 42px; min-width: 52px; font-size: 12px; border-radius: 999px; padding: 0 10px; }
+  #navbar .smallbtn .ico { font-size: 18px; }
+  #navbar .pillsep { width: 1px; height: 28px; background: #ffffff2a; margin: 0 2px; }
+  .homebtn { height: 42px; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 16px; background: #ffffff; color: #1d2129; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .homebtn:hover { background: #e8eaf0; }
+  .homebtn span.lg { color: #d97706; }
+  .modebtn { height: 42px; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 16px; color: #fff; white-space: nowrap;
+    border: 3px solid transparent !important; box-shadow: inset 0 -3px 0 #0003; }
+  #randomBtn { background: #2563eb; }
+  #randomBtn:hover { background: #1d4ed8; }
+  #orderBtn { background: #16a34a; }
+  #orderBtn:hover { background: #15803d; }
+  .modebtn[aria-pressed="true"] { border-color: #fff !important; box-shadow: 0 0 0 3px #ffffff66, inset 0 -3px 0 #0003; transform: scale(1.04); }
+  .modebtn[aria-pressed="true"]::before { content: "✓ "; }
+  #catLabel { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 24; background: #1b1f28cc; color: #fff;
+    padding: 4px 14px; border-radius: 999px; font-size: 14px; pointer-events: none; display: none; }
+  #catLabel.show { display: block; }
+
+  #tools { top: auto; bottom: 70px; transform: none; }
+  #tools.collapsed { opacity: .85; }
+  /* phones / portrait: keep the drawing toolbar out of the slide area (it sits in the empty band above the slide) */
+  @media (max-width: 760px), (orientation: portrait) {
+    #tools { top: 6px !important; bottom: auto !important; right: 6px; height: auto; }
+    #tools:not(.collapsed) { max-height: calc(100dvh - 70px); overflow: auto; }
+  }
+
+  @media (max-width: 900px) {
+    #navbar .navbtn { font-size: 16px; padding: 0 12px; }
+    .modebtn { font-size: 14px; padding: 0 10px; }
+    .homebtn { font-size: 14px; padding: 0 10px; }
+  }
+  @media (max-width: 680px) {
+    #navbar { gap: 4px; padding: 4px 6px; bottom: 4px; }
+    #navbar .navbtn, #navbar #counterBtn, #navbar .smallbtn, .modebtn, .homebtn { height: 38px; font-size: 13px; padding: 0 8px; }
+    #navbar #counterBtn { min-width: 60px; }
+    #navbar #counterBtn small { display: none; }
+    #navbar .smallbtn span:not(.ico) { display: none; }
+    #navbar .navbtn .arr { display: none; }
+    .homebtn .txt { display: none; }
+    #tools { width: 110px; bottom: 56px; }
+  }
+  @media (max-width: 680px) {
+    #navbar { flex-wrap: wrap; border-radius: 22px; width: calc(100vw - 12px); row-gap: 4px; }
+    #navbar > * { flex: 0 0 auto; }
+    #navbar .pillsep { display: none; }
+    #navbar .navbtn { min-width: 64px; }
+    #navbar #nextBtn.finish { font-size: 12px; }
+  }
+  @media (max-height: 480px) {
+    #navbar .navbtn, #navbar #counterBtn, #navbar .smallbtn, .modebtn, .homebtn { height: 34px; }
+  }
 </style>
 </head>
 <body>
@@ -194,10 +269,17 @@
     <div id="toast"></div>
   </div>
 
-  <div id="navbar">
-    <button class="navbtn" id="prevBtn" aria-label="השקף הקודם">הקודם <span>▶</span></button>
-    <button id="counterBtn" aria-label="בחירת שקף"><span id="counter">1 / 155</span><small>לחצו לבחירת שקף</small></button>
-    <button class="navbtn primary" id="nextBtn" aria-label="השקף הבא"><span>◀</span> הבא</button>
+  <div id="catLabel" aria-hidden="true"></div>
+  <div id="navbar" role="toolbar" aria-label="ניווט">
+    <button class="homebtn" id="homeBtn" aria-label="חזרה למסך הראשי" title="חזרה למסך הראשי"><span>🏠</span><span class="txt">חזרה למסך הראשי</span></button>
+    <span class="pillsep"></span>
+    <button class="navbtn" id="prevBtn" aria-label="הקודם"><span class="arr">▶</span> הקודם</button>
+    <button id="counterBtn" aria-label="בחירת שקף"><span id="counter">מסך ראשי</span><small id="counterSub">לחצו לבחירת שקף</small></button>
+    <button class="navbtn primary" id="nextBtn" aria-label="הבא">הבא <span class="arr">◀</span></button>
+    <span class="pillsep"></span>
+    <button class="modebtn" id="randomBtn" aria-pressed="false" title="סדר רנדומלי">סדר רנדומלי</button>
+    <button class="modebtn" id="orderBtn" aria-pressed="true" title="לפי הסדר">לפי הסדר</button>
+    <span class="pillsep"></span>
     <button class="smallbtn" id="fsBtn" aria-label="מסך מלא"><span class="ico">⛶</span><span id="fsTxt">מסך מלא</span></button>
   </div>
 
@@ -249,8 +331,80 @@
     const svg = document.importNode(doc.documentElement, true);
     svg.removeAttribute('width'); svg.removeAttribute('height');
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    prepareSlide(svg, n);
     slideNodes.set(n, svg);
     return svg;
+  }
+
+
+  // ---------------- categories (05 segol) ----------------
+  // Main menu = slide 1. Each category is its own pack; slides never spill into the next category.
+  const rng = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+  const CATS = [
+    { id: 'workbook',   name: 'Workbook Pages',    entry: 2,   slides: [2, ...rng(3, 14), 35, ...rng(15, 26)], indexSlide: 2 },
+    { id: 'letters',    name: 'Segol Letters',     entry: 27,  slides: [...rng(27, 34), ...rng(36, 59)] },
+    { id: 'story',      name: 'Story',             entry: 60,  slides: rng(60, 77) },
+    { id: 'images',     name: 'Images',            entry: 78,  slides: rng(78, 98) },
+    { id: 'words',      name: 'Words',             entry: 99,  slides: rng(99, 120) },
+    { id: 'keyboard',   name: 'Keyboard',          entry: 121, slides: rng(121, 123) },
+    { id: 'games',      name: 'Games',             entry: 124, slides: rng(124, 135), indexSlide: 124 },
+    { id: 'supplement', name: 'Supplement Pages',  entry: 136, slides: rng(136, 155), indexSlide: 136 },
+  ];
+  const catOfSlide = new Map();
+  CATS.forEach((c, i) => { c.index = i; c.slides.forEach(s => catOfSlide.set(s, c)); });
+  let mode = 'order';                 // 'order' | 'random'
+  const randomOrders = new Map();     // cat.id -> shuffled slide list
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    if (a.length > 2 && a.every((v, i) => v === arr[i])) a.push(a.shift());   // make sure it really changed
+    return a;
+  }
+  function cardsOf(c) { return c.slides.filter(s => s !== c.indexSlide); }
+  function reshuffle(c) {
+    const cards = shuffle(cardsOf(c));
+    randomOrders.set(c.id, c.indexSlide ? [c.indexSlide, ...cards] : cards);
+  }
+  function packOf(c) { return (mode === 'random' && randomOrders.has(c.id)) ? randomOrders.get(c.id) : c.slides; }
+  const currentCat = () => catOfSlide.get(current) || null;
+
+  // Hide the embedded SMART Notebook arrows (green / red / blue) and make sure every logo returns home.
+  const ARROW_FILLS = new Set(['#03B200', '#029900', '#E51B0E', '#991209', '#0000FF']);
+  const ARROW_SYMBOLS = new Set(['#page155-pic97', '#page155-pic99']);   // story green / red arrow pictures
+  const SVGNS = 'http://www.w3.org/2000/svg', XLINK = 'http://www.w3.org/1999/xlink';
+  function prepareSlide(svg, n) {
+    let hidden = 0;
+    svg.querySelectorAll('a').forEach(a => {
+      const href = a.getAttribute('xlink:href') || a.getAttribute('href') || '';
+      if (href === '#Slide1') { a.setAttribute('data-logo-home', '1'); return; }   // logo -> main screen, always kept
+      let isArrow = false;
+      a.querySelectorAll('path').forEach(p => {
+        const fill = (p.getAttribute('fill') || '').toUpperCase();
+        const pts = ((p.getAttribute('d') || '').match(/-?[\d.]+/g) || []).length / 2;
+        if (ARROW_FILLS.has(fill) && pts >= 6) isArrow = true;       // arrow shapes have 7 points; buttons are 4-point rectangles
+      });
+      a.querySelectorAll('use').forEach(u => {
+        const ref = u.getAttribute('xlink:href') || u.getAttribute('href') || '';
+        if (ARROW_SYMBOLS.has(ref)) isArrow = true;
+      });
+      if (isArrow) { a.setAttribute('display', 'none'); a.setAttribute('data-smart-arrow', '1'); a.style.pointerEvents = 'none'; hidden++; }
+    });
+    svg.dataset.hiddenArrows = hidden;
+    // pictures drawn on top of a logo (e.g. slide 76) must not swallow clicks: let them pass through to the logo link below
+    svg.querySelectorAll('use').forEach(u => { if (!u.closest('a')) u.style.pointerEvents = 'none'; });
+    // keep logo links on top of anything else
+    svg.querySelectorAll('a[data-logo-home]').forEach(a => a.parentNode.appendChild(a));
+    // slide 25 has no logo link in the original lesson: add an invisible hotspot over its logo
+    if (n === 25 && !svg.querySelector('a[data-logo-home]')) {
+      const a = document.createElementNS(SVGNS, 'a');
+      a.setAttributeNS(XLINK, 'xlink:href', '#Slide1'); a.setAttribute('href', '#Slide1');
+      a.setAttribute('data-logo-home', '1');
+      const r = document.createElementNS(SVGNS, 'rect');
+      r.setAttribute('x', '0'); r.setAttribute('y', '70'); r.setAttribute('width', '240'); r.setAttribute('height', '110');
+      r.setAttribute('fill', '#ffffff'); r.setAttribute('fill-opacity', '0');
+      a.appendChild(r);
+      (svg.querySelector('g') || svg).appendChild(a);
+    }
   }
 
   // ---------------- navigation ----------------
@@ -265,7 +419,7 @@
     const prevN = current;
     const animate = prevN >= 1 && prevN !== n && reason !== 'boot' && slideHost.firstElementChild
       && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const dir = n > prevN ? 'next' : 'prev';
+    const dir = (reason === 'prev' || reason === 'home') ? 'prev' : (reason === 'next' ? 'next' : (n > prevN ? 'next' : 'prev'));
     finishTransition();
     let oldSvg = null, ghost = null;
     if (animate) {
@@ -301,12 +455,72 @@
     return dt;
   }
   function updateCounter() {
-    $('#counter').textContent = current + ' / ' + total;
-    $('#prevBtn').disabled = current <= 1;
-    $('#nextBtn').disabled = current >= total;
+    const c = currentCat();
+    const nb = $('#nextBtn');
+    if (!c) {
+      $('#counter').textContent = 'מסך ראשי';
+      $('#counterSub').textContent = 'בחרו קטגוריה';
+      $('#prevBtn').disabled = true; nb.disabled = true;
+      nb.innerHTML = 'הבא <span class="arr">◀</span>'; nb.classList.remove('finish');
+      $('#catLabel').classList.remove('show');
+    } else {
+      const pack = packOf(c), i = pack.indexOf(current);
+      $('#counter').textContent = (i + 1) + ' / ' + pack.length;
+      $('#counterSub').textContent = c.name + (mode === 'random' ? ' · רנדומלי' : '');
+      $('#prevBtn').disabled = false; nb.disabled = false;
+      const last = i === pack.length - 1;
+      nb.innerHTML = last ? 'סיום וחזרה למסך הראשי' : 'הבא <span class="arr">◀</span>';
+      nb.classList.toggle('finish', last);
+      $('#catLabel').textContent = c.name;
+      $('#catLabel').classList.add('show');
+    }
+    $('#randomBtn').setAttribute('aria-pressed', mode === 'random');
+    $('#orderBtn').setAttribute('aria-pressed', mode === 'order');
   }
-  const next = () => showSlide(current + 1, 'next');
-  const prev = () => showSlide(current - 1, 'prev');
+  function goHome() { if (current !== 1) showSlide(1, 'home'); }
+  function openCategory(c) {
+    if (mode === 'random') reshuffle(c);
+    // categories with an index slide open on it; otherwise start at the first card (random or ordered)
+    const first = (mode === 'random' && !c.indexSlide) ? packOf(c)[0] : c.entry;
+    showSlide(first, 'next');
+  }
+  function jumpToSlide(n, reason) {
+    // internal links / drawer: stay inside the target slide's own category pack
+    if (n === 1) { goHome(); return; }
+    showSlide(n, reason || 'link');
+  }
+  const next = () => {
+    const c = currentCat(); if (!c) return;
+    const pack = packOf(c), i = pack.indexOf(current);
+    if (i >= pack.length - 1) { showSlide(1, 'home'); return; }   // end of category -> main screen
+    showSlide(pack[i + 1], 'next');
+  };
+  const prev = () => {
+    const c = currentCat(); if (!c) return;
+    const pack = packOf(c), i = pack.indexOf(current);
+    if (i <= 0) { showSlide(1, 'home'); return; }
+    showSlide(pack[i - 1], 'prev');
+  };
+  function setMode(m) {
+    mode = m;
+    const c = currentCat();
+    if (m === 'random') {
+      if (c) {
+        reshuffle(c);
+        const pack = packOf(c);
+        // jump to the first card of the fresh random order (stay on a category index slide)
+        if (current !== c.indexSlide) showSlide(pack[0], 'next');
+      } else {
+        CATS.forEach(reshuffle);
+        updateCounter();
+        toast('סדר רנדומלי: כל קטגוריה תיפתח בסדר אקראי חדש');
+      }
+    } else {
+      updateCounter();
+      if (!c) toast('לפי הסדר: כל קטגוריה תיפתח לפי הסדר');
+    }
+    updateCounter();
+  }
 
 
   // ---------------- smooth transitions ----------------
@@ -343,7 +557,7 @@
   // ---------------- layout ----------------
   function layout() {
     const W = stageWrap.clientWidth, H = stageWrap.clientHeight;
-    const pad = 10;
+    const pad = 0;   // edge-to-edge
     scale = Math.min((W - pad * 2) / slideW, (H - pad * 2) / slideH);
     stageCssW = Math.round(slideW * scale); stageCssH = Math.round(slideH * scale);
     stage.style.width = stageCssW + 'px'; stage.style.height = stageCssH + 'px';
@@ -467,7 +681,7 @@
     if (a.hasAttribute('data-local-file')) { toast('הקישור הזה פותח סרטון ששמור על המחשב של SMART – הוא לא זמין באתר'); return; }
     const href = a.getAttribute('xlink:href') || a.getAttribute('href') || '';
     const m = /^#Slide(\d+)$/.exec(href);
-    if (m) { showSlide(+m[1], 'link'); return; }
+    if (m) { jumpToSlide(+m[1], 'link'); return; }
     if (/^https?:/i.test(href)) window.open(href, '_blank', 'noopener');
   });
   let toastTimer;
@@ -512,14 +726,17 @@
     $('#jumpInput').value = '';
   }
   function closeDrawer() { drawer.classList.remove('open'); }
-  grid.addEventListener('click', (e) => { const t = e.target.closest('.thumb'); if (t) { closeDrawer(); showSlide(+t.dataset.n, 'jump'); } });
-  $('#jumpForm').addEventListener('submit', (e) => { e.preventDefault(); const n = parseInt($('#jumpInput').value, 10); if (n >= 1 && n <= total) { closeDrawer(); showSlide(n, 'jump'); } });
+  grid.addEventListener('click', (e) => { const t = e.target.closest('.thumb'); if (t) { closeDrawer(); jumpToSlide(+t.dataset.n, 'jump'); } });
+  $('#jumpForm').addEventListener('submit', (e) => { e.preventDefault(); const n = parseInt($('#jumpInput').value, 10); if (n >= 1 && n <= total) { closeDrawer(); jumpToSlide(n, 'jump'); } });
   $('#closeDrawer').addEventListener('click', closeDrawer);
 
   // ---------------- controls ----------------
   $('#nextBtn').addEventListener('click', next);
   $('#prevBtn').addEventListener('click', prev);
   $('#counterBtn').addEventListener('click', openDrawer);
+  $('#homeBtn').addEventListener('click', goHome);
+  $('#randomBtn').addEventListener('click', () => setMode('random'));
+  $('#orderBtn').addEventListener('click', () => setMode('order'));
   $('#fsBtn').addEventListener('click', async () => {
     try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
     catch (_) { toast('הדפדפן לא מאפשר מסך מלא כאן'); }
@@ -543,8 +760,8 @@
     if (e.target && (e.target.tagName === 'INPUT')) return;
     if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }   // RTL lesson: left = forward
     else if (e.key === 'ArrowRight' || e.key === 'PageUp') { e.preventDefault(); prev(); }
-    else if (e.key === 'Home') showSlide(1);
-    else if (e.key === 'End') showSlide(total);
+    else if (e.key === 'Home') goHome();
+    else if (e.key === 'End') { const c = currentCat(); if (c) { const p = packOf(c); showSlide(p[p.length - 1], 'next'); } }
     else if (e.key === 'Escape') closeDrawer();
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
     else if (e.key === 'p') setTool('pen');
@@ -572,6 +789,9 @@
     });
     spriteHost.appendChild(sprite);
     layout();
+    if (window.matchMedia && window.matchMedia('(max-width: 760px), (orientation: portrait)').matches) {
+      $('#tools').classList.add('collapsed'); $('#toggleTxt').textContent = 'הצג סרגל'; $('#toggleIco').textContent = '⟨';
+    }
     const m = /slide=(\d+)/.exec(location.hash);
     await showSlide(m ? +m[1] : 1, 'boot');
     // warm the cache for the rest in idle time (slides are tiny; images load on demand)
@@ -579,7 +799,9 @@
     idle(() => { for (let n = 1; n <= total; n++) fetchSlide(n).catch(() => {}); });
   }
 
-  Object.assign(window.__viewer, { showSlide, next, prev, setTool, undo, clearAll, inkPixels });
+  Object.assign(window.__viewer, { showSlide, next, prev, setTool, undo, clearAll, inkPixels, goHome, openCategory, setMode,
+    categories: () => CATS.map(c => ({ id: c.id, name: c.name, entry: c.entry, slides: c.slides.slice(), pack: packOf(c).slice() })),
+    mode: () => mode, cat: () => (currentCat() ? currentCat().id : null) });
   Object.defineProperties(window.__viewer, {
     current: { get: () => current }, total: { get: () => total },
   });
