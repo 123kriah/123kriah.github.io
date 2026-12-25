@@ -405,6 +405,89 @@
       a.appendChild(r);
       (svg.querySelector('g') || svg).appendChild(a);
     }
+    shrinkLogos(svg, n);
+  }
+
+
+  // ---------------- smaller 123 Kriah logo (about 55%) ----------------
+  const LOGO_SCALE = 0.55;
+  // logos that are separate pictures inside the slide SVG
+  const LOGO_SYMBOLS = new Set(['#page155-pic32', '#page155-pic139', '#page155-pic221', '#page155-pic227', '#page155-pic55']);
+  // logos painted into the slide background: [patch, logo crop, patch rect..., logo rect..., anchor right]
+  const BAKED_LOGOS = {1: [["assets/logopatch-1-0.png","assets/logocrop-1-0.png",562.5,116.0,154.0,83.0,565.5,119.0,148.0,77.0,true]], 3: [["assets/logopatch-3-0.png","assets/logocrop-3-0.png",34.5,96.0,223.0,61.0,37.5,99.0,217.0,55.0,false]], 4: [["assets/logopatch-4-0.png","assets/logocrop-4-0.png",24.0,97.0,224.0,61.0,27.0,100.0,218.0,55.0,false]], 5: [["assets/logopatch-5-0.png","assets/logocrop-5-0.png",24.0,98.0,224.0,61.0,27.0,101.0,218.0,55.0,false]], 6: [["assets/logopatch-6-0.png","assets/logocrop-6-0.png",25.0,112.0,224.0,61.0,28.0,115.0,218.0,55.0,false]], 7: [["assets/logopatch-7-0.png","assets/logocrop-7-0.png",24.0,112.0,224.0,61.0,27.0,115.0,218.0,55.0,false]], 8: [["assets/logopatch-8-0.png","assets/logocrop-8-0.png",24.0,96.0,224.0,61.0,27.0,99.0,218.0,55.0,false]], 9: [["assets/logopatch-9-0.png","assets/logocrop-9-0.png",26.0,97.0,224.0,61.0,29.0,100.0,218.0,55.0,false]], 10: [["assets/logopatch-10-0.png","assets/logocrop-10-0.png",24.0,97.0,224.0,61.0,27.0,100.0,218.0,55.0,false]], 11: [["assets/logopatch-11-0.png","assets/logocrop-11-0.png",24.0,97.5,224.0,60.5,27.0,100.5,218.0,54.5,false]], 12: [["assets/logopatch-12-0.png","assets/logocrop-12-0.png",24.0,96.0,222.5,61.0,27.0,99.0,216.5,55.0,false]], 13: [["assets/logopatch-13-0.png","assets/logocrop-13-0.png",24.0,94.0,224.0,61.0,27.0,97.0,218.0,55.0,false]], 14: [["assets/logopatch-14-0.png","assets/logocrop-14-0.png",7.5,33.5,134.5,35.0,10.5,36.5,128.5,29.0,false]], 15: [["assets/logopatch-15-0.png","assets/logocrop-15-0.png",24.0,96.0,224.0,61.0,27.0,99.0,218.0,55.0,false]], 16: [["assets/logopatch-16-0.png","assets/logocrop-16-0.png",19.5,36.0,100.0,27.0,22.5,39.0,94.0,21.0,false]], 17: [["assets/logopatch-17-0.png","assets/logocrop-17-0.png",24.0,97.0,224.0,61.0,27.0,100.0,218.0,55.0,false]], 18: [["assets/logopatch-18-0.png","assets/logocrop-18-0.png",20.5,104.5,131.0,36.5,23.5,107.5,125.0,30.5,false]], 19: [["assets/logopatch-19-0.png","assets/logocrop-19-0.png",9.0,72.5,135.0,35.5,12.0,75.5,129.0,29.5,false], ["assets/logopatch-19-1.png","assets/logocrop-19-1.png",163.5,468.5,135.0,35.0,166.5,471.5,129.0,29.0,false]], 21: [["assets/logopatch-21-0.png","assets/logocrop-21-0.png",24.0,87.5,224.0,60.5,27.0,90.5,218.0,54.5,false]], 22: [["assets/logopatch-22-0.png","assets/logocrop-22-0.png",10.5,109.5,130.0,36.5,13.5,112.5,124.0,30.5,false]], 23: [["assets/logopatch-23-0.png","assets/logocrop-23-0.png",11.5,108.5,141.5,39.5,14.5,111.5,135.5,33.5,false]], 24: [["assets/logopatch-24-0.png","assets/logocrop-24-0.png",14.0,100.5,215.5,61.0,17.0,103.5,209.5,55.0,false]], 25: [["assets/logopatch-25-0.png","assets/logocrop-25-0.png",14.0,97.5,215.5,61.0,17.0,100.5,209.5,55.0,false]], 26: [["assets/logopatch-26-0.png","assets/logocrop-26-0.png",5.0,99.5,215.5,61.0,8.0,102.5,209.5,55.0,false]], 35: [["assets/logopatch-35-0.png","assets/logocrop-35-0.png",24.0,99.0,224.0,61.0,27.0,102.0,218.0,55.0,false]], 61: [["assets/logopatch-61-0.png","assets/logocrop-61-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 62: [["assets/logopatch-62-0.png","assets/logocrop-62-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 63: [["assets/logopatch-63-0.png","assets/logocrop-63-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 64: [["assets/logopatch-64-0.png","assets/logocrop-64-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 65: [["assets/logopatch-65-0.png","assets/logocrop-65-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 66: [["assets/logopatch-66-0.png","assets/logocrop-66-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 67: [["assets/logopatch-67-0.png","assets/logocrop-67-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 68: [["assets/logopatch-68-0.png","assets/logocrop-68-0.png",567.0,38.5,223.5,60.5,570.0,41.5,217.5,54.5,true]], 69: [["assets/logopatch-69-0.png","assets/logocrop-69-0.png",684.5,58.5,105.0,61.0,687.5,61.5,99.0,55.0,true]], 70: [["assets/logopatch-70-0.png","assets/logocrop-70-0.png",670.5,68.5,82.5,48.0,673.5,71.5,76.5,42.0,true]], 71: [["assets/logopatch-71-0.png","assets/logocrop-71-0.png",670.5,68.5,82.5,48.0,673.5,71.5,76.5,42.0,true]], 72: [["assets/logopatch-72-0.png","assets/logocrop-72-0.png",670.5,68.5,82.5,48.0,673.5,71.5,76.5,42.0,true]], 73: [["assets/logopatch-73-0.png","assets/logocrop-73-0.png",670.5,68.5,82.5,48.0,673.5,71.5,76.5,42.0,true]], 74: [["assets/logopatch-74-0.png","assets/logocrop-74-0.png",670.5,68.5,82.5,48.0,673.5,71.5,76.5,42.0,true]], 75: [["assets/logopatch-75-0.png","assets/logocrop-75-0.png",670.5,68.5,82.5,48.0,673.5,71.5,76.5,42.0,true]], 76: [["assets/logopatch-76-0.png","assets/logocrop-76-0.png",30.0,92.5,220.0,55.5,33.0,95.5,214.0,49.5,false]], 77: [["assets/logopatch-77-0.png","assets/logocrop-77-0.png",23.0,94.5,220.0,55.5,26.0,97.5,214.0,49.5,false]], 136: [["assets/logopatch-136-0.png","assets/logocrop-136-0.png",671.5,26.0,113.5,61.5,674.5,29.0,107.5,55.5,true]], 137: [["assets/logopatch-137-0.png","assets/logocrop-137-0.png",672.5,22.0,113.5,61.5,675.5,25.0,107.5,55.5,true]], 138: [["assets/logopatch-138-0.png","assets/logocrop-138-0.png",671.5,22.0,113.5,61.5,674.5,25.0,107.5,55.5,true]], 139: [["assets/logopatch-139-0.png","assets/logocrop-139-0.png",671.5,20.0,113.5,61.5,674.5,23.0,107.5,55.5,true]], 140: [["assets/logopatch-140-0.png","assets/logocrop-140-0.png",671.5,22.0,113.5,61.5,674.5,25.0,107.5,55.5,true]], 141: [["assets/logopatch-141-0.png","assets/logocrop-141-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 142: [["assets/logopatch-142-0.png","assets/logocrop-142-0.png",672.5,20.0,113.5,61.5,675.5,23.0,107.5,55.5,true]], 143: [["assets/logopatch-143-0.png","assets/logocrop-143-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 144: [["assets/logopatch-144-0.png","assets/logocrop-144-0.png",672.5,22.0,113.5,61.5,675.5,25.0,107.5,55.5,true]], 145: [["assets/logopatch-145-0.png","assets/logocrop-145-0.png",671.5,22.0,113.5,61.5,674.5,25.0,107.5,55.5,true]], 146: [["assets/logopatch-146-0.png","assets/logocrop-146-0.png",672.5,21.0,113.5,61.5,675.5,24.0,107.5,55.5,true]], 147: [["assets/logopatch-147-0.png","assets/logocrop-147-0.png",671.5,22.0,113.5,61.5,674.5,25.0,107.5,55.5,true]], 148: [["assets/logopatch-148-0.png","assets/logocrop-148-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 149: [["assets/logopatch-149-0.png","assets/logocrop-149-0.png",671.5,22.0,113.5,61.5,674.5,25.0,107.5,55.5,true]], 150: [["assets/logopatch-150-0.png","assets/logocrop-150-0.png",671.5,22.0,113.5,61.5,674.5,25.0,107.5,55.5,true]], 151: [["assets/logopatch-151-0.png","assets/logocrop-151-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 152: [["assets/logopatch-152-0.png","assets/logocrop-152-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 153: [["assets/logopatch-153-0.png","assets/logocrop-153-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 154: [["assets/logopatch-154-0.png","assets/logocrop-154-0.png",671.5,21.0,113.5,61.5,674.5,24.0,107.5,55.5,true]], 155: [["assets/logopatch-155-0.png","assets/logocrop-155-0.png",672.5,21.0,113.5,61.5,675.5,24.0,107.5,55.5,true]]};
+  const logoRef = (u) => u.getAttribute('xlink:href') || u.getAttribute('href') || '';
+  function shrinkUse(u) {
+    const x = +u.getAttribute('x'), y = +u.getAttribute('y'), w = +u.getAttribute('width'), h = +u.getAttribute('height');
+    const right = (x + w / 2) > 400;
+    const ax = right ? x + w : x, ay = y;          // keep the corner nearest the slide edge fixed
+    const t = `translate(${ax} ${ay}) scale(${LOGO_SCALE}) translate(${-ax} ${-ay})`;
+    const prev = u.getAttribute('transform');
+    u.setAttribute('transform', prev ? `${prev} ${t}` : t);
+    u.setAttribute('data-logo-shrunk', '1');
+    return { x, y, w, h, right };
+  }
+  function shrinkLogos(svg, n) {
+    const baked = BAKED_LOGOS[n];
+    if (baked) {
+      const g = svg.querySelector('g') || svg;
+      // the story-end slides 76/77 also carry a separate logo picture on top of the painted one
+      svg.querySelectorAll('use').forEach(u => { if (logoRef(u) === '#page155-pic114') u.setAttribute('display', 'none'); });
+      for (const [patch, logo, px, py, pw, ph, lx, ly, lw, lh, right] of baked) {
+        const p = document.createElementNS(SVGNS, 'image');
+        p.setAttribute('href', patch); p.setAttributeNS(XLINK, 'xlink:href', patch);
+        p.setAttribute('x', px); p.setAttribute('y', py); p.setAttribute('width', pw); p.setAttribute('height', ph);
+        p.setAttribute('preserveAspectRatio', 'none'); p.setAttribute('data-logo-patch', '1');
+        p.style.pointerEvents = 'none';
+        g.appendChild(p);
+        const im = document.createElementNS(SVGNS, 'image');
+        im.setAttribute('href', logo); im.setAttributeNS(XLINK, 'xlink:href', logo);
+        const nw = lw * LOGO_SCALE, nh = lh * LOGO_SCALE;
+        im.setAttribute('x', right ? lx + lw - nw : lx); im.setAttribute('y', ly);
+        im.setAttribute('width', nw); im.setAttribute('height', nh);
+        im.setAttribute('preserveAspectRatio', 'none'); im.setAttribute('data-logo-small', '1');
+        im.style.pointerEvents = 'none';
+        g.appendChild(im);
+      }
+    } else {
+      svg.querySelectorAll('use').forEach(u => {
+        if (!LOGO_SYMBOLS.has(logoRef(u)) || u.dataset.logoShrunk) return;
+        const box = shrinkUse(u);
+        // keep a comfortable tap area: transparent rect at least ~75% of the original logo size
+        const a = u.closest('a');
+        if (a && !a.querySelector('rect[data-logo-hit]')) {
+          const hw = Math.max(box.w * LOGO_SCALE, Math.min(box.w, 120)), hh = Math.max(box.h * LOGO_SCALE, Math.min(box.h, 64));
+          const r = document.createElementNS(SVGNS, 'rect');
+          r.setAttribute('x', box.right ? box.x + box.w - hw : box.x);
+          r.setAttribute('y', box.y - Math.max(0, (hh - box.h * LOGO_SCALE) / 2));
+          r.setAttribute('width', hw); r.setAttribute('height', hh);
+          r.setAttribute('fill', '#ffffff'); r.setAttribute('fill-opacity', '0'); r.setAttribute('data-logo-hit', '1');
+          a.appendChild(r);
+        }
+      });
+    }
+    // baked-logo slides: enlarge the invisible home hotspot a bit so it stays easy to tap, anchored to the same corner
+    if (baked && n !== 1) {
+      svg.querySelectorAll('a[data-logo-home]').forEach(a => {
+        if (a.querySelector('[data-logo-hit]')) return;
+        for (const [, , , , , , lx, ly, lw, lh, right] of baked) {
+          const hw = Math.max(lw * 0.75, 110), hh = Math.max(lh * 0.9, 56);
+          const r = document.createElementNS(SVGNS, 'rect');
+          r.setAttribute('x', right ? lx + lw - hw : lx - 4); r.setAttribute('y', ly - 6);
+          r.setAttribute('width', hw); r.setAttribute('height', hh);
+          r.setAttribute('fill', '#ffffff'); r.setAttribute('fill-opacity', '0'); r.setAttribute('data-logo-hit', '1');
+          a.appendChild(r);
+        }
+      });
+    }
+    if (n === 25) {
+      const a = svg.querySelector('a[data-logo-home]');
+      if (a && !a.querySelector('[data-logo-hit]')) {
+        const r = a.querySelector('rect');
+        if (r) { r.setAttribute('x', '8'); r.setAttribute('y', '92'); r.setAttribute('width', '170'); r.setAttribute('height', '64'); r.setAttribute('data-logo-hit', '1'); }
+      }
+    }
+    // logo links must stay above patches
+    svg.querySelectorAll('a[data-logo-home]').forEach(a => a.parentNode.appendChild(a));
   }
 
   // ---------------- navigation ----------------
