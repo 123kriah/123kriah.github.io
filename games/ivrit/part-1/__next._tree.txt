@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/3dcmte7l4x4o5.css","style"]
+:HL["/_next/static/chunks/0njldl8fnr2zv.css","style"]
 :HL["/_next/static/media/a2ad9851afd9a4d8-s.p.0jgv4ivu1938h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/af20f594d26ec4fd-s.p.06674-1f_j6ex.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d0c0bfa28634aa91-s.p.3dq6enaul-s3b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":"ivrit","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"games","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(marketing)","h":96,"c":"$Q2"}]]
-0:{"b":"ZjbOd357uTww7-dpKRVWq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Hc-6Dp8vW979Rpl_vJvJ3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
