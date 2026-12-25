@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11.11111in" height="8.847222in" class="slides-canvas" pointer-events="none" viewBox="0 0 800 637" id="Slide99">
+  
+  <g text-rendering="geometricPrecision" pointer-events="painted" transform="scale(1, 1)">
+    <rect x="0" y="0" width="800" height="637.7256" fill="#FFFFFF" />
+    <use x="0" y="16" width="800" height="600" preserveAspectRatio="none" xlink:href="#page155-pic138" />
+    <a xlink:href="#Slide1">
+      <use x="568" y="28" width="104" height="48" preserveAspectRatio="none" xlink:href="#page155-pic139" />
+    </a>
+    <a xlink:href="#Slide100">
+      <g transform="matrix(0, 1, -1, -0, 1313.18579, -191.65918)">
+        <path fill="#029900" d="M785.98 553.98L769.2 553.98 769.2 601.34 735.64 601.34 735.64 553.98 718.86 553.98 752.42 520.19z" />
+        <path stroke-linecap="round" stroke-width="3" stroke="#000000" fill="none" d="M785.98 553.98L769.2 553.98 769.2 601.34 735.64 601.34 735.64 553.98 718.86 553.98 752.42 520.19z" />
+      </g>
+    </a>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11.11111in" height="8.847222in" class="slides-canvas" pointer-events="none" viewBox="0 0 800 637" id="Slide154">
+  <g text-rendering="geometricPrecision" pointer-events="painted" transform="scale(1, 1)">
+    <rect x="0" y="0" width="800" height="637.7256" fill="#FFFFFF" />
+    <use x="0" y="3" width="800" height="600" preserveAspectRatio="none" xlink:href="#page155-pic253" />
+    <a xlink:href="#Slide1">
+      <use x="638" y="15" width="158" height="74" preserveAspectRatio="none" xlink:href="#page155-pic239" />
+    </a>
+    <a xlink:href="#Slide153">
+      <g transform="matrix(-0, -1, 1, 0, -487.303772, 597.8807)">
+        <path fill="#991209" d="M88.85 535.81L72.07 535.81 72.07 583.17 38.51 583.17 38.51 535.81 21.73 535.81 55.29 502.01z" />
+        <path stroke-linecap="round" stroke-width="3" stroke="#000000" fill="none" d="M88.85 535.81L72.07 535.81 72.07 583.17 38.51 583.17 38.51 535.81 21.73 535.81 55.29 502.01z" />
+      </g>
+    </a>
+    <a xlink:href="#Slide155">
+      <g transform="matrix(0, 1, -1, -0, 1289.875, -204.713928)">
+        <path fill="#029900" d="M780.85 535.8L764.07 535.8 764.07 583.16 730.51 583.16 730.51 535.8 713.73 535.8 747.29 502z" />
+        <path stroke-linecap="round" stroke-width="3" stroke="#000000" fill="none" d="M780.85 535.8L764.07 535.8 764.07 583.16 730.51 583.16 730.51 535.8 713.73 535.8 747.29 502z" />
+      </g>
+    </a>
+    <path fill="#FFFFFF" d="M198.72 244.13L374.13 244.13 374.13 295.33 198.72 295.33z" />
+    <path stroke-linecap="round" stroke-width="3" stroke="#FFFFFF" fill="none" d="M198.72 244.13L374.13 244.13 374.13 295.33 198.72 295.33z" />
+    <path fill="#FFFFFF" d="M409.71 248L597.92 248 597.92 297.06 409.71 297.06z" />
+    <path stroke-linecap="round" stroke-width="3" stroke="#FFFFFF" fill="none" d="M409.71 248L597.92 248 597.92 297.06 409.71 297.06z" />
+    <path fill="#FFFFFF" d="M188.83 477.54L383.73 477.54 383.73 518.24 188.83 518.24z" />
+    <path stroke-linecap="round" stroke-width="3" stroke="#FFFFFF" fill="none" d="M188.83 477.54L383.73 477.54 383.73 518.24 188.83 518.24z" />
+    <path fill="#FFFFFF" d="M415.13 477.1L603.34 477.1 603.34 526.16 415.13 526.16z" />
+    <path stroke-linecap="round" stroke-width="3" stroke="#FFFFFF" fill="none" d="M415.13 477.1L603.34 477.1 603.34 526.16 415.13 526.16z" />
+    <g transform="matrix(1, 0, 0, 1, 37.5547028, 102.127243)"><text font-family="Arial" font-style="normal" font-weight="normal" font-stretch="normal" font-size="15pt" fill="#FFFFFF" x="0" y="66.2946"><tspan x="0" y="19.11512">Click on the</tspan><tspan xml:space="preserve" x="104.5" y="19.11512"> </tspan><tspan x="0" y="42.70486">box for the</tspan><tspan xml:space="preserve" x="94.25" y="42.70486"> </tspan><tspan x="0" y="66.2946">answer.</tspan></text></g>
+    <path fill="#FFFFFF" d="M266.38 572.29C266.38 563.61 271.81 556.48 278.42 556.48 285.03 556.48 290.47 563.61 290.47 572.29 290.47 580.96 285.03 588.1 278.42 588.1L278.42 588.09C271.81 588.09 266.38 580.96 266.38 572.29z" />
+    <path stroke-linecap="round" stroke-width="3" stroke="#FFFFFF" fill="none" d="M266.38 572.29C266.38 563.61 271.81 556.48 278.42 556.48 285.03 556.48 290.47 563.61 290.47 572.29 290.47 580.96 285.03 588.1 278.42 588.1L278.42 588.09C271.81 588.09 266.38 580.96 266.38 572.29z" />
+    <g transform="matrix(1, 0, 0, 1, 266.603027, 563.056152)"><text font-family="Arial" font-style="normal" font-weight="bold" font-stretch="normal" font-size="12.75pt" fill="#000000" x="0" y="16.24785"><tspan x="0" y="16.24785">18</tspan></text></g>
+  </g>
+</svg>

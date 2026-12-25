@@ -2,5 +2,6 @@ User-Agent: *
 Allow: /
 Disallow: /downloads/
 Disallow: /teachers
+Disallow: /preview-segol-05/
 
 Sitemap: https://123kriah.com/sitemap.xml

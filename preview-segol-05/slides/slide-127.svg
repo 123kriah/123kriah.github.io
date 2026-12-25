@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11.11111in" height="8.847222in" class="slides-canvas" pointer-events="none" viewBox="0 0 800 637" id="Slide127">
+  
+  <g text-rendering="geometricPrecision" pointer-events="painted" transform="scale(1, 1)">
+    <rect x="0" y="0" width="800" height="637.7256" fill="#FFFFFF" />
+    <use x="7" y="22" width="786" height="450" preserveAspectRatio="none" xlink:href="#page155-pic223" />
+    <path stroke-linecap="round" stroke-width="6" stroke="#FFAD5B" fill="none" d="M90.17 53.36L709.83 53.36 709.83 408.61 90.17 408.61z" />
+    <path fill="#FF0000" d="M577.76 88.4L760 267.86" />
+    <path stroke-dasharray="0, 6" stroke-linecap="round" marker-end="url(#ah1)" stroke-width="3" stroke="#FF0000" fill="none" d="M577.76 88.4L752.08 260.06 753.15 261.11" />
+    <path fill="#FFFF00" d="M657.65 203.64L728.57 203.64 730.3 203.8 733.41 204.2 736.35 205.01 737.74 205.4 740.17 206.54 741.89 207.83 742.76 208.55 743.63 210 743.97 210.81 743.97 211.21 744.14 211.7 744.14 243.94 743.97 244.34 743.97 244.75 743.63 245.55 742.76 247 741.04 248.37 740.17 249.01 737.74 250.15 734.97 250.95 733.41 251.35 730.3 251.76 728.57 251.92 727.71 251.92 726.84 252 657.65 252 656.6 251.92 655.75 251.92 654.01 251.76 650.9 251.35 647.96 250.54 646.57 250.15 644.16 249.01 642.42 247.72 641.55 247 640.7 245.55 640.35 244.75 640.35 210.81 640.7 210 641.55 208.55 643.29 207.18 644.16 206.54 646.57 205.4 649.34 204.6 650.9 204.2 654.01 203.8 655.75 203.64z" />
+    <path stroke-linecap="round" stroke-width="3" stroke="#FFFF00" fill="none" d="M657.65 203.64L728.57 203.64 730.3 203.8 733.41 204.2 736.35 205.01 737.74 205.4 740.17 206.54 741.89 207.83 742.76 208.55 743.63 210 743.97 210.81 743.97 211.21 744.14 211.7 744.14 243.94 743.97 244.34 743.97 244.75 743.63 245.55 742.76 247 741.04 248.37 740.17 249.01 737.74 250.15 734.97 250.95 733.41 251.35 730.3 251.76 728.57 251.92 727.71 251.92 726.84 252 657.65 252 656.6 251.92 655.75 251.92 654.01 251.76 650.9 251.35 647.96 250.54 646.57 250.15 644.16 249.01 642.42 247.72 641.55 247 640.7 245.55 640.35 244.75 640.35 210.81 640.7 210 641.55 208.55 643.29 207.18 644.16 206.54 646.57 205.4 649.34 204.6 650.9 204.2 654.01 203.8 655.75 203.64z" />
+    <g transform="matrix(1, 0, 0, 1, 642, 208.837158)"><text font-family="Arial" font-style="normal" font-weight="normal" font-stretch="normal" font-size="9pt" fill="#000000" x="0" y="33.97492"><tspan x="0" y="11.46907">To get random</tspan><tspan xml:space="preserve" x="76.54492" y="11.46907"> </tspan><tspan x="0" y="33.97492" xml:space="preserve"> image click here.</tspan></text></g>
+    <use x="225" y="36" width="388" height="82" preserveAspectRatio="none" xlink:href="#page155-pic224" />
+    <a xlink:href="#Slide1">
+      <use x="111" y="34" width="91" height="70" preserveAspectRatio="none" xlink:href="#page155-pic221" />
+    </a>
+    <a xlink:href="#Slide126">
+      <g transform="matrix(-0, -1, 1, 0, 18.32705, 237.233032)">
+        <path fill="#991209" d="M141.35 106.71L134.57 106.71 134.57 125.87 120.99 125.87 120.99 106.71 114.21 106.71 127.78 93.04z" />
+        <path stroke-linecap="round" stroke-width="1" stroke="#000000" fill="none" d="M141.35 106.71L134.57 106.71 134.57 125.87 120.99 125.87 120.99 106.71 114.21 106.71 127.78 93.04z" />
+      </g>
+    </a>
+    <a xlink:href="#Slide128">
+      <g transform="matrix(0, 1, -1, -0, 290.263123, -71.3567352)">
+        <path fill="#029900" d="M194.38 106.71L187.6 106.71 187.6 125.87 174.02 125.87 174.02 106.71 167.24 106.71 180.81 93.04z" />
+        <path stroke-linecap="round" stroke-width="1" stroke="#000000" fill="none" d="M194.38 106.71L187.6 106.71 187.6 125.87 174.02 125.87 174.02 106.71 167.24 106.71 180.81 93.04z" />
+      </g>
+    </a>
+  </g>
+</svg>

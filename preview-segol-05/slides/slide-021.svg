@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11.11111in" height="8.847222in" class="slides-canvas" pointer-events="none" viewBox="0 0 800 637" id="Slide21">
+  
+  <g text-rendering="geometricPrecision" pointer-events="painted" transform="scale(1, 1)">
+    <rect x="0" y="0" width="800" height="637.7256" fill="#000000" />
+    <use x="0" y="5" width="800" height="600" preserveAspectRatio="none" xlink:href="#page155-pic56" />
+    <a xlink:href="#Slide1">
+      <use x="28" y="83" width="204" height="55" preserveAspectRatio="none" xlink:href="#page155-pic34" />
+    </a>
+    <a xlink:href="#Slide133">
+      <path fill="#FF0000" d="M53.4 198.46C53.4 189.03 61.16 181.26 70.6 181.26 80.04 181.26 87.8 189.03 87.8 198.46 87.8 207.9 80.04 215.66 70.6 215.66 61.16 215.66 53.4 207.9 53.4 198.46z" />
+      <path stroke-linecap="round" stroke-width="1" stroke="#000000" fill="none" d="M53.4 198.46C53.4 189.03 61.16 181.26 70.6 181.26 80.04 181.26 87.8 189.03 87.8 198.46 87.8 207.9 80.04 215.66 70.6 215.66 61.16 215.66 53.4 207.9 53.4 198.46z" />
+      <use x="56" y="182" width="29" height="29" preserveAspectRatio="none" xlink:href="#page155-pic47" />
+    </a>
+  </g>
+</svg>

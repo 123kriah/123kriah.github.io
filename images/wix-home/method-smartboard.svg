@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="t d">
+<title id="t">מורה מלמדת על לוח חכם המסונכרן עם חוברת עבודה צבעונית</title>
+<desc id="d">איור: מורה מצביעה על לוח חכם שמציג שיעור עברי צבעוני, ולצדו חוברת עבודה פתוחה של התלמידים</desc>
+<defs>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef5ff"/></linearGradient>
+  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#14284A" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="440" rx="22" fill="#fbf7ef"/>
+<circle cx="560" cy="70" r="46" fill="#f3e6c8"/>
+<circle cx="70" cy="380" r="54" fill="#e7f0e6"/>
+<rect x="40" y="372" width="560" height="10" rx="5" fill="#e3d6bd"/>
+
+<!-- SMART board -->
+<g filter="url(#soft)">
+  <rect x="150" y="36" width="440" height="280" rx="16" fill="#1f2d4a"/>
+  <rect x="164" y="50" width="412" height="240" rx="8" fill="url(#screen)"/>
+</g>
+<rect x="150" y="36" width="440" height="280" rx="16" fill="url(#glow)"/>
+<rect x="330" y="316" width="80" height="10" rx="3" fill="#3a4763"/>
+<rect x="300" y="326" width="140" height="8" rx="4" fill="#2a3650"/>
+
+<!-- lesson slide content -->
+<rect x="184" y="66" width="150" height="14" rx="7" fill="#1f3563"/>
+<rect x="470" y="64" width="86" height="18" rx="9" fill="#e8d6ac"/>
+<g font-family="Heebo, Assistant, Arial, sans-serif" font-weight="800" text-anchor="middle">
+  <g><rect x="452" y="104" width="104" height="92" rx="14" fill="#fff" stroke="#C83232" stroke-width="4"/><text x="504" y="172" font-size="58" fill="#C83232">א</text></g>
+  <g><rect x="334" y="104" width="104" height="92" rx="14" fill="#fff" stroke="#E5B72D" stroke-width="4"/><text x="386" y="172" font-size="58" fill="#b38a12">ב</text></g>
+  <g><rect x="216" y="104" width="104" height="92" rx="14" fill="#fff" stroke="#25824C" stroke-width="4"/><text x="268" y="172" font-size="58" fill="#25824C">ג</text></g>
+</g>
+<!-- interactive elements -->
+<g>
+  <rect x="216" y="214" width="340" height="54" rx="12" fill="#eaf2fb" stroke="#bcd4ee" stroke-width="2"/>
+  <circle cx="524" cy="241" r="15" fill="#25824C"/><path d="M517 241l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="330" y="232" width="160" height="8" rx="4" fill="#9fb6d3"/>
+  <rect x="370" y="246" width="120" height="8" rx="4" fill="#c3d3e6"/>
+  <circle cx="246" cy="241" r="15" fill="#fff" stroke="#1f3563" stroke-width="3"/><path d="M242 234l10 7-10 7z" fill="#1f3563"/>
+</g>
+
+<!-- teacher -->
+<g>
+  <!-- legs -->
+  <path d="M96 300h18v72H96zM124 300h18v72h-18z" fill="#2c3a5a"/>
+  <path d="M90 370h26v8H90zM120 370h28v8h-28z" fill="#1b2336"/>
+  <!-- dress -->
+  <path d="M92 196c-14 8-20 30-22 62l-6 50h112l-6-50c-2-32-8-54-22-62z" fill="#3f6fb5"/>
+  <path d="M104 196h30l-4 22h-22z" fill="#f6f0e5"/>
+  <!-- head -->
+  <circle cx="119" cy="160" r="30" fill="#f1c9a5"/>
+  <path d="M88 160c0-26 14-38 31-38s31 12 31 36c-6-10-12-14-20-15-12 8-26 10-42 17z" fill="#5a3a2a"/>
+  <path d="M90 150c-4 22 0 40 6 50 4-14 2-32 0-46zM148 150c4 22 0 40-6 50-4-14-2-32 0-46z" fill="#5a3a2a"/>
+  <circle cx="128" cy="162" r="2.6" fill="#2b2b2b"/><circle cx="110" cy="162" r="2.6" fill="#2b2b2b"/>
+  <path d="M112 176c5 4 11 4 16 0" stroke="#b5654a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- arm pointing -->
+  <path d="M146 206c22-6 44-18 66-34" stroke="#3f6fb5" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M210 172l26-16" stroke="#f1c9a5" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="238" cy="155" r="6" fill="#f1c9a5"/>
+  <!-- other arm holding book -->
+  <path d="M92 208c-12 16-14 34-8 50" stroke="#3f6fb5" stroke-width="18" stroke-linecap="round" fill="none"/>
+</g>
+
+<!-- sync arrow -->
+<g fill="none" stroke="#a67c2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9">
+  <path d="M300 300c-10 34-40 52-86 58"/>
+</g>
+<path d="M222 350l-12 9 13 7" fill="none" stroke="#a67c2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- open workbook -->
+<g filter="url(#soft)">
+  <path d="M214 352c34-12 70-12 104 0v62c-34-10-70-10-104 0z" fill="#ffffff" stroke="#d7ccb8" stroke-width="2"/>
+  <path d="M318 352c34-12 70-12 104 0v62c-34-10-70-10-104 0z" fill="#fffdf8" stroke="#d7ccb8" stroke-width="2"/>
+  <path d="M318 350v66" stroke="#cdbf9f" stroke-width="3"/>
+</g>
+<rect x="232" y="362" width="66" height="7" rx="3.5" fill="#C83232" opacity=".85"/>
+<rect x="232" y="376" width="72" height="6" rx="3" fill="#bcd4ee"/>
+<rect x="232" y="388" width="58" height="6" rx="3" fill="#bcd4ee"/>
+<rect x="232" y="400" width="68" height="6" rx="3" fill="#cfe6d6"/>
+<rect x="336" y="362" width="66" height="7" rx="3.5" fill="#25824C" opacity=".85"/>
+<circle cx="350" cy="386" r="10" fill="#f7d774"/>
+<circle cx="378" cy="386" r="10" fill="#f2a7a0"/>
+<circle cx="406" cy="386" r="10" fill="#9fc7f2"/>
+<rect x="336" y="402" width="70" height="6" rx="3" fill="#e3d6bd"/>
+</svg>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11.11111in" height="8.847222in" class="slides-canvas" pointer-events="none" viewBox="0 0 800 637" id="Slide50">
+  
+  <g text-rendering="geometricPrecision" pointer-events="painted" transform="scale(1, 1)">
+    <rect x="0" y="0" width="800" height="637.7256" fill="#000000" />
+    <use x="45" y="17" width="717" height="537" preserveAspectRatio="none" xlink:href="#page155-pic86" />
+    <a xlink:href="#Slide51">
+      <g transform="matrix(0, 1, -1, -0, 1208.648, -215.472229)">
+        <path fill="#03B200" d="M756.99 489.36L734.53 489.36 734.53 539.82 689.59 539.82 689.59 489.36 667.13 489.36 712.06 453.35z" />
+        <path stroke-linecap="round" stroke-width="3" stroke="#000000" fill="none" d="M756.99 489.36L734.53 489.36 734.53 539.82 689.59 539.82 689.59 489.36 667.13 489.36 712.06 453.35z" />
+      </g>
+    </a>
+    <a xlink:href="#Slide49">
+      <g transform="matrix(-0, -1, 1, 0, -403.537537, 591.658)">
+        <path fill="#E51B0E" d="M138.99 490.37L116.53 490.37 116.53 540.83 71.59 540.83 71.59 490.37 49.13 490.37 94.06 454.36z" />
+        <path stroke-linecap="round" stroke-width="3" stroke="#000000" fill="none" d="M138.99 490.37L116.53 490.37 116.53 540.83 71.59 540.83 71.59 490.37 49.13 490.37 94.06 454.36z" />
+      </g>
+    </a>
+    <a xlink:href="#Slide1">
+      <use x="648" y="24" width="109" height="52" preserveAspectRatio="none" xlink:href="#page155-pic32" />
+    </a>
+    <a xlink:href="#Slide52">
+      <g transform="matrix(0, 1, -1, -0, 141.196259, -21.4633827)">
+        <path fill="#0000FF" d="M108.33 54.41L94.83 54.41 94.83 92.53 67.83 92.53 67.83 54.41 54.33 54.41 81.33 27.2z" />
+        <path stroke-linecap="round" stroke-width="3" stroke="#000000" fill="none" d="M108.33 54.41L94.83 54.41 94.83 92.53 67.83 92.53 67.83 54.41 54.33 54.41 81.33 27.2z" />
+      </g>
+    </a>
+  </g>
+</svg>
