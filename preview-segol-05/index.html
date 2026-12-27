@@ -311,7 +311,10 @@
     return slideCache.get(n);
   }
   function preloadImages(n) {
-    const list = (manifest.images && manifest.images[String(n)]) || [];
+    const list = ((manifest.images && manifest.images[String(n)]) || []).slice();
+    if (typeof DUPLICATE_BACKGROUND_LOGOS !== 'undefined' && DUPLICATE_BACKGROUND_LOGOS[n]) {
+      list.push(DUPLICATE_BACKGROUND_LOGOS[n][0]);
+    }
     return Promise.all(list.map(u => {
       if (!imageCache.has(u)) {
         imageCache.set(u, new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = u; if (im.decode) im.decode().then(res, () => {}); }));
@@ -426,7 +429,26 @@
     u.setAttribute('data-logo-shrunk', '1');
     return { x, y, w, h, right };
   }
+  // These slides also contain a larger logo painted into the background.
+  // Remove that painted copy directly above the background, keeping the smaller clickable logo.
+  const DUPLICATE_BACKGROUND_LOGOS = {"20":["assets/logopatch-20-0-dedup.png",26.0,91.0,142.0,42.0,"#page155-pic54"],"60":["assets/logopatch-60-0-dedup.png",684.0,59.0,108.0,63.0,"#page155-pic96"],"78":["assets/logopatch-78-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic117"],"79":["assets/logopatch-79-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic118"],"80":["assets/logopatch-80-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic119"],"81":["assets/logopatch-81-0-dedup.png",596.0,40.0,124.0,59.0,"#page155-pic120"],"82":["assets/logopatch-82-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic121"],"83":["assets/logopatch-83-0-dedup.png",596.0,40.0,124.0,59.0,"#page155-pic122"],"84":["assets/logopatch-84-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic123"],"85":["assets/logopatch-85-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic124"],"86":["assets/logopatch-86-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic125"],"87":["assets/logopatch-87-0-dedup.png",596.0,40.0,124.0,59.0,"#page155-pic126"],"88":["assets/logopatch-88-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic127"],"89":["assets/logopatch-89-0-dedup.png",596.0,40.0,124.0,59.0,"#page155-pic128"],"90":["assets/logopatch-90-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic129"],"91":["assets/logopatch-91-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic130"],"92":["assets/logopatch-92-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic131"],"93":["assets/logopatch-93-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic132"],"94":["assets/logopatch-94-0-dedup.png",596.0,40.0,124.0,59.0,"#page155-pic133"],"95":["assets/logopatch-95-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic134"],"96":["assets/logopatch-96-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic135"],"97":["assets/logopatch-97-0-dedup.png",596.0,39.0,124.0,59.0,"#page155-pic136"],"98":["assets/logopatch-98-0-dedup.png",596.0,40.0,124.0,59.0,"#page155-pic137"],"99":["assets/logopatch-99-0-dedup.png",567.0,27.0,109.0,53.0,"#page155-pic138"],"100":["assets/logopatch-100-0-dedup.png",574.0,28.0,110.0,53.0,"#page155-pic140"],"101":["assets/logopatch-101-0-dedup.png",561.0,31.0,110.0,54.0,"#page155-pic141"],"102":["assets/logopatch-102-0-dedup.png",561.0,13.0,110.0,53.0,"#page155-pic142"],"103":["assets/logopatch-103-0-dedup.png",561.0,15.0,110.0,53.0,"#page155-pic143"],"104":["assets/logopatch-104-0-dedup.png",561.0,14.0,110.0,53.0,"#page155-pic144"],"105":["assets/logopatch-105-0-dedup.png",561.0,28.0,110.0,53.0,"#page155-pic145"],"106":["assets/logopatch-106-0-dedup.png",561.0,14.0,110.0,53.0,"#page155-pic146"],"107":["assets/logopatch-107-0-dedup.png",561.0,31.0,110.0,54.0,"#page155-pic147"],"108":["assets/logopatch-108-0-dedup.png",561.0,29.0,110.0,53.0,"#page155-pic148"],"109":["assets/logopatch-109-0-dedup.png",561.0,31.0,110.0,54.0,"#page155-pic149"],"110":["assets/logopatch-110-0-dedup.png",561.0,28.0,110.0,53.0,"#page155-pic150"],"111":["assets/logopatch-111-0-dedup.png",560.0,27.0,110.0,53.0,"#page155-pic151"],"112":["assets/logopatch-112-0-dedup.png",561.0,29.0,110.0,53.0,"#page155-pic152"],"113":["assets/logopatch-113-0-dedup.png",561.0,29.0,110.0,53.0,"#page155-pic152"],"114":["assets/logopatch-114-0-dedup.png",561.0,28.0,110.0,53.0,"#page155-pic153"],"115":["assets/logopatch-115-0-dedup.png",561.0,26.0,110.0,54.0,"#page155-pic154"],"116":["assets/logopatch-116-0-dedup.png",574.0,14.0,110.0,53.0,"#page155-pic155"],"117":["assets/logopatch-117-0-dedup.png",561.0,29.0,110.0,53.0,"#page155-pic156"],"118":["assets/logopatch-118-0-dedup.png",561.0,10.0,110.0,53.0,"#page155-pic157"],"119":["assets/logopatch-119-0-dedup.png",580.0,32.0,110.0,54.0,"#page155-pic158"],"120":["assets/logopatch-120-0-dedup.png",559.0,28.0,108.0,53.0,"#page155-pic159"],"124":["assets/logopatch-124-0-dedup.png",577.0,104.0,170.0,95.0,"#page155-pic218"]};
+  function removeDuplicateBackgroundLogo(svg, n) {
+    const entry = DUPLICATE_BACKGROUND_LOGOS[n];
+    if (!entry || svg.querySelector('[data-logo-dedup]')) return;
+    const [patch, x, y, w, h, background] = entry;
+    const bg = Array.from(svg.querySelectorAll('use')).find(u => logoRef(u) === background);
+    if (!bg) return;
+    const p = document.createElementNS(SVGNS, 'image');
+    p.setAttribute('href', patch); p.setAttributeNS(XLINK, 'xlink:href', patch);
+    p.setAttribute('x', x); p.setAttribute('y', y); p.setAttribute('width', w); p.setAttribute('height', h);
+    p.setAttribute('preserveAspectRatio', 'none'); p.setAttribute('data-logo-patch', '1');
+    p.setAttribute('data-logo-dedup', '1');
+    p.style.pointerEvents = 'none';
+    bg.parentNode.insertBefore(p, bg.nextSibling);
+  }
+
   function shrinkLogos(svg, n) {
+    removeDuplicateBackgroundLogo(svg, n);
     const baked = BAKED_LOGOS[n];
     if (baked) {
       const g = svg.querySelector('g') || svg;
