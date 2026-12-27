@@ -205,6 +205,7 @@
     #navbar .navbtn, #navbar #counterBtn, #navbar .smallbtn, .modebtn, .homebtn { height: 34px; }
   }
 </style>
+<link rel="stylesheet" href="melech/melech.css?v=1">
 </head>
 <body>
   <div id="topbar">
@@ -490,6 +491,275 @@
     svg.querySelectorAll('a[data-logo-home]').forEach(a => a.parentNode.appendChild(a));
   }
 
+
+  // ---------------- redesigned Melech reading booklet ----------------
+  const MB_DATA = {
+  "60": {
+    "type": "cover",
+    "text": "מַה יֵשׁ לַמֶלֶך?"
+  },
+  "61": {
+    "type": "syllables",
+    "parts": [
+      "טַ",
+      "בַּ",
+      "עַת"
+    ]
+  },
+  "62": {
+    "type": "syllables",
+    "parts": [
+      "טַ",
+      "בַּעַת"
+    ]
+  },
+  "63": {
+    "type": "syllables",
+    "parts": [
+      "טַבַּעַת"
+    ]
+  },
+  "64": {
+    "type": "vocab",
+    "text": "טַבַּעַת",
+    "image": "ring"
+  },
+  "65": {
+    "type": "syllables",
+    "parts": [
+      "לַ",
+      "מֶ",
+      "לֶך"
+    ]
+  },
+  "66": {
+    "type": "syllables",
+    "parts": [
+      "לַ",
+      "מֶלֶך"
+    ]
+  },
+  "67": {
+    "type": "syllables",
+    "parts": [
+      "לַמֶלֶך"
+    ]
+  },
+  "68": {
+    "type": "vocab",
+    "text": "לַמֶלֶך",
+    "image": "king",
+    "red": "לַ"
+  },
+  "69": {
+    "type": "cover",
+    "text": "מַה יֵשׁ לַמֶלֶך?"
+  },
+  "70": {
+    "type": "story",
+    "text": "זֶה מֶלֶך."
+  },
+  "71": {
+    "type": "story",
+    "text": "זֶה מֶלֶך חָכָם."
+  },
+  "72": {
+    "type": "story",
+    "text": "לַמֶלֶך יֵשׁ כֶּתֶר.",
+    "image": "crown"
+  },
+  "73": {
+    "type": "story",
+    "text": "לַמֶלֶך יֵשׁ כֶּתֶר זָהָב.",
+    "image": "gold"
+  },
+  "74": {
+    "type": "story",
+    "text": "לַמֶלֶך יֵשׁ טַבַּעַת.",
+    "image": "ring"
+  },
+  "75": {
+    "type": "story",
+    "text": "לַמֶלֶך יֵשׁ טַבַּעַת זָהָב.",
+    "image": "gold"
+  },
+  "alphabet": "אֶ בֶּ בֶ גֶ דֶ הֶ וֶ זֶ חֶ טֶ יֶ כֶּ כֶ ך לֶ מֶ ם נֶ ן סֶ עֶ פֶּ פֶ ף צֶ ץ קֶ רֶ שֶׁ שֶׂ תֶּ תֶ",
+  "reviewTitle": "בְּבַקָּשָׁה לִקְרוֹא:",
+  "76": {
+    "type": "review",
+    "lines": [
+      "זֶה מֶלֶך.",
+      "זֶה מֶלֶך חָכָם.",
+      "לַמֶלֶך יֵשׁ כֶּתֶר.",
+      "לַמֶלֶך יֵשׁ כֶּתֶר זָהָב."
+    ],
+    "glossary": [
+      [
+        "king",
+        "מֶלֶך"
+      ],
+      [
+        "crown",
+        "כֶּתֶר"
+      ],
+      [
+        "gold",
+        "זָהָב"
+      ]
+    ]
+  },
+  "77": {
+    "type": "review",
+    "lines": [
+      "זֶה מֶלֶך.",
+      "זֶה מֶלֶך חָכָם.",
+      "לַמֶלֶך יֵשׁ טַבַּעַת.",
+      "לַמֶלֶך יֵשׁ טַבַּעַת זָהָב."
+    ],
+    "glossary": [
+      [
+        "king",
+        "מֶלֶך"
+      ],
+      [
+        "ring",
+        "טַבַּעַת"
+      ],
+      [
+        "gold",
+        "זָהָב"
+      ]
+    ]
+  }
+};
+  const mbIsBook = n => n >= 60 && n <= 77;
+  const mbEsc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const mbText = (s, cls='') => '<span class="mb-text ' + cls + '" data-reading>' + mbEsc(s) + '</span>';
+  const mbImg = (name, cls='', alt='') => '<img src="melech/' + name + '.webp" class="' + cls + '" alt="' + alt + '" draggable="false">';
+  const mbBook = document.createElement('div');
+  mbBook.id = 'melechBook';
+  mbBook.className = 'mb';
+  mbBook.hidden = true;
+  mbBook.style.display = 'none';
+  stage.insertBefore(mbBook, canvas);
+
+  function mbScene(extra) {
+    return '<div class="mb-scene" aria-hidden="true"><div class="mb-halo"></div>' +
+      mbImg('castle','mb-castle c3') + mbImg('castle','mb-castle c1') + mbImg('castle','mb-castle c2') +
+      mbImg('wall','mb-wall w1') + mbImg('wall','mb-wall w2') + mbImg('king','mb-king') +
+      '<span class="mb-star s1">✦</span><span class="mb-star s2">✦</span><span class="mb-star s3">✦</span>' +
+      (extra ? '<div class="mb-treasure">' + mbImg(extra) + '</div>' : '') + '</div>';
+  }
+  function mbVideo() {
+    return '<button type="button" class="mb-video" data-mb-video><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>סרטון</button>';
+  }
+  function mbMarkup(n) {
+    const d = MB_DATA[n];
+    let body = '', section = '';
+    const ornament = '<div class="mb-ornament" aria-hidden="true"><span></span></div>';
+    if (d.type === 'cover') {
+      section = n === 60 ? 'ספרון קריאה' : 'מתחילים לקרוא';
+      body = '<div class="mb-body"><div class="mb-art">' + mbScene() + '</div><div class="mb-reading">' +
+        '<div class="mb-eyebrow">יחידה 5 · תנועת הסגול</div>' +
+        mbText(d.text,'mb-title') + ornament +
+        '<div class="mb-cover-treasures" aria-hidden="true">' + mbImg('crown') + mbImg('ring') + mbImg('gold') + '</div>' +
+        '<div class="mb-cover-actions"><button type="button" class="mb-start" data-mb-go="' + (n+1) + '">' +
+        (n===60 ? 'פתיחת הספרון' : 'קריאת הסיפור') + '<svg class="mb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        (n===60 ? mbVideo() : '') + '</div></div></div>';
+    } else if (d.type === 'syllables') {
+      section = 'קוראים בהברות';
+      const parts=d.parts;
+      body='<div class="mb-body mb-syllable-body"><div class="mb-eyebrow">' +
+        (parts.length>1 ? 'קוראים חלק אחר חלק ומחברים' : 'קוראים את המילה כולה') + '</div>' +
+        '<div class="mb-syllables" data-reading-group>' +
+        (parts.length===1 ? '<div class="mb-syllable mb-whole">'+mbText(parts[0])+'</div>' :
+          parts.map(p=>'<div class="mb-syllable">'+mbText(p)+'</div>').join('<span class="mb-divider" aria-hidden="true"></span>')) +
+        '</div></div>';
+    } else if (d.type === 'vocab') {
+      section='מילים מהסיפור';
+      const word=d.red ? '<span class="mb-text mb-vocab-word" data-reading><span class="mb-red">'+mbEsc(d.red)+'</span>'+mbEsc(d.text.slice(d.red.length))+'</span>' : mbText(d.text,'mb-vocab-word');
+      body='<div class="mb-body"><div class="mb-art"><div class="mb-vocab-art"><div class="mb-halo"></div>'+
+        mbImg(d.image,'',d.text)+'</div></div><div class="mb-reading"><div class="mb-eyebrow">מילה חדשה</div>'+
+        word+ornament+'</div></div>';
+    } else if (d.type === 'story') {
+      section='קוראים את הסיפור';
+      body='<div class="mb-body"><div class="mb-art">'+mbScene()+'</div><div class="mb-reading">'+
+        '<span class="mb-storynum" aria-label="עמוד '+(n-69)+' בסיפור">'+(n-69)+'</span>'+
+        mbText(d.text,'mb-sentence'+(d.text.length>19?' long':''))+ornament+(d.image?'<div class="mb-story-object">'+mbImg(d.image)+'</div>':'')+'</div></div>';
+    } else if (d.type === 'review') {
+      section='חוזרים וקוראים';
+      body='<div class="mb-body mb-review-body"><div class="mb-alphabet" aria-label="אלף בית בסגול">'+
+        MB_DATA.alphabet.split(' ').map(a=>mbText(a)).join('')+'</div><div class="mb-review-main">'+
+        '<div class="mb-glossary">'+d.glossary.map(g=>'<div class="mb-gloss">'+mbImg(g[0],'',g[1])+mbText(g[1])+'</div>').join('')+'</div>'+
+        '<div class="mb-review-lines"><div class="mb-review-title">'+mbText(MB_DATA.reviewTitle)+(n===76?mbVideo():'')+'</div>'+
+        '<ol class="mb-review-list">'+d.lines.map((l,i)=>'<li><span class="num">'+(i+1)+'</span>'+mbText(l)+'</li>').join('')+'</ol>'+
+        '</div></div></div>';
+    }
+    const dots=Array.from({length:18},(_,i)=>'<button type="button" class="mb-dot'+(60+i===n?' active':'')+'" data-mb-go="'+(60+i)+'" aria-label="מעבר לעמוד '+(i+1)+'"'+(60+i===n?' aria-current="page"':'')+'></button>').join('');
+    return '<div class="mb-page"><header class="mb-head"><div class="mb-brand"><span class="mb-logo" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span><span>קריאה</span></div>'+
+      '<div class="mb-head-left"><span class="mb-section">'+section+'</span></div></header><div class="mb-rule"></div>'+
+      body+'<footer class="mb-foot"><span class="mb-pageno">עמוד '+(n-59)+' מתוך 18</span><nav class="mb-dots" aria-label="עמודי הספרון">'+dots+'</nav>'+
+      '<span class="mb-copy">'+(n>=76?'Copyright © 2020 123 Ivrit':'Copyright © 2012–23 123 Kriah')+'</span></footer></div>';
+  }
+
+  let mbWasBook=false;
+  let mbSavedTools=null;
+  function mbUpdate(n) {
+    const active=mbIsBook(n);
+    document.body.classList.toggle('melech-mode',active);
+    mbBook.hidden=!active;
+    mbBook.style.display=active?'block':'none';
+    if(active){
+      mbBook.className='mb mb-'+MB_DATA[n].type;
+      mbBook.dataset.slide=String(n);
+      mbBook.innerHTML=mbMarkup(n);
+      void mbBook.offsetWidth;
+      mbBook.classList.add('mb-enter');
+      if(!mbWasBook){
+        mbSavedTools={collapsed:$('#tools').classList.contains('collapsed'),text:$('#toggleTxt').textContent,icon:$('#toggleIco').textContent};
+        $('#tools').classList.add('collapsed');
+        $('#toggleTxt').textContent='הצג סרגל';
+        $('#toggleIco').textContent='⟨';
+      }
+    }
+    if(!active && mbWasBook && mbSavedTools){
+      $('#tools').classList.toggle('collapsed',mbSavedTools.collapsed);
+      $('#toggleTxt').textContent=mbSavedTools.text;
+      $('#toggleIco').textContent=mbSavedTools.icon;
+      mbSavedTools=null;
+    }
+    mbWasBook=active;
+    layout();
+  }
+  mbBook.addEventListener('click',e=>{
+    const go=e.target.closest('[data-mb-go]');
+    if(go){
+      const n=+go.dataset.mbGo;
+      showSlide(n,n<current?'prev':'next');
+      return;
+    }
+    if(e.target.closest('[data-mb-video]')){
+      toast('הקישור הזה פותח סרטון ששמור על המחשב של SMART – הוא לא זמין באתר');
+    }
+  });
+
+  function mbThumb(n,holder){
+    const wrap=document.createElement('div');wrap.className='mb-thumb';
+    const book=document.createElement('div');book.className='mb mb-'+MB_DATA[n].type;
+    book.innerHTML=mbMarkup(n);
+    book.setAttribute('aria-hidden','true');
+    book.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
+    wrap.appendChild(book);holder.replaceChildren(wrap);
+    const fit=()=>{
+      const w=holder.clientWidth;
+      if(!w)return;
+      book.style.width='1000px';book.style.height='797px';
+      book.style.transform='scale('+(w/1000)+')';
+    };
+    fit();
+    if(window.ResizeObserver)new ResizeObserver(fit).observe(holder);
+  }
+
   // ---------------- navigation ----------------
   let showToken = 0;
   async function showSlide(n, reason) {
@@ -515,6 +785,7 @@
       ghost.style.display = 'block';
     }
     current = n;
+    mbUpdate(n);
     if (animate && oldSvg && oldSvg !== svg) {
       for (const s of Array.from(slideHost.children)) if (s !== oldSvg) s.remove();
       slideHost.appendChild(svg);
@@ -549,7 +820,7 @@
     } else {
       const pack = packOf(c), i = pack.indexOf(current);
       $('#counter').textContent = (i + 1) + ' / ' + pack.length;
-      $('#counterSub').textContent = c.name + (mode === 'random' ? ' · רנדומלי' : '');
+      $('#counterSub').textContent = (c.id === 'story' ? 'ספרון הסיפור' : c.name) + (mode === 'random' ? ' · רנדומלי' : '');
       $('#prevBtn').disabled = false; nb.disabled = false;
       const last = i === pack.length - 1;
       nb.innerHTML = last ? 'סיום וחזרה למסך הראשי' : 'הבא <span class="arr">◀</span>';
@@ -643,9 +914,28 @@
     const pad = 0;   // edge-to-edge
     scale = Math.min((W - pad * 2) / slideW, (H - pad * 2) / slideH);
     stageCssW = Math.round(slideW * scale); stageCssH = Math.round(slideH * scale);
+    let top = Math.round((H - stageCssH) / 2);
+    if (document.body.classList.contains('melech-mode')) {
+      const mobile = W <= 680;
+      const navH = $('#navbar').offsetHeight || 54;
+      const topSpace = mobile ? 46 : 50;
+      const bottomSpace = navH + (mobile ? 20 : 26);
+      const availH = Math.max(200, H - topSpace - bottomSpace);
+      const side = mobile ? 10 : 24;
+      const availW = W - side * 2;
+      if (W < H) {
+        stageCssW = Math.round(Math.min(availW, 820));
+        stageCssH = Math.round(availH);
+      } else {
+        stageCssH = Math.round(availH);
+        stageCssW = Math.round(Math.min(availW, availH * 1.65, 1500));
+      }
+      scale = stageCssW / slideW;
+      top = Math.round(topSpace + (availH - stageCssH) / 2);
+    }
     stage.style.width = stageCssW + 'px'; stage.style.height = stageCssH + 'px';
     stage.style.left = Math.round((W - stageCssW) / 2) + 'px';
-    stage.style.top = Math.round((H - stageCssH) / 2) + 'px';
+    stage.style.top = top + 'px';
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     canvas.width = Math.round(stageCssW * dpr); canvas.height = Math.round(stageCssH * dpr);
     redraw();
@@ -706,7 +996,8 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const k = dpr * (stageCssW / slideW);
-    ctx.setTransform(k, 0, 0, k, 0, 0);
+    const ky = document.body.classList.contains('melech-mode') ? dpr * (stageCssH / slideH) : k;
+    ctx.setTransform(k, 0, 0, ky, 0, 0);
     for (const s of strokes) drawStroke(s);
     if (live) drawStroke(live);
   }
@@ -780,6 +1071,7 @@
     }
   }, { root: grid, rootMargin: '300px' }) : null;
   async function renderThumb(n, holder) {
+    if (mbIsBook(n)) { mbThumb(n, holder); return; }
     try {
       await Promise.all([fetchSlide(n), preloadImages(n)]);
       // inline SVG clone: shares the page's <symbol> sprite and cached image files (no base64 copies)
