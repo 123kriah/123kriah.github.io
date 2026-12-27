@@ -205,7 +205,7 @@
     #navbar .navbtn, #navbar #counterBtn, #navbar .smallbtn, .modebtn, .homebtn { height: 34px; }
   }
 </style>
-<link rel="stylesheet" href="melech/melech.css?v=1">
+<link rel="stylesheet" href="melech/melech.css?v=2">
 </head>
 <body>
   <div id="topbar">
@@ -635,7 +635,7 @@
   const mbIsBook = n => n >= 60 && n <= 77;
   const mbEsc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const mbText = (s, cls='') => '<span class="mb-text ' + cls + '" data-reading>' + mbEsc(s) + '</span>';
-  const mbImg = (name, cls='', alt='') => '<img src="melech/' + name + '.webp" class="' + cls + '" alt="' + alt + '" draggable="false">';
+  const mbImg = (name, cls='', alt='') => '<img src="melech/' + name + '.webp?v=2" class="' + cls + '" alt="' + alt + '" draggable="false">';
   const mbBook = document.createElement('div');
   mbBook.id = 'melechBook';
   mbBook.className = 'mb';
@@ -645,8 +645,8 @@
 
   function mbScene(extra) {
     return '<div class="mb-scene" aria-hidden="true"><div class="mb-halo"></div>' +
-      mbImg('castle','mb-castle c3') + mbImg('castle','mb-castle c1') + mbImg('castle','mb-castle c2') +
-      mbImg('wall','mb-wall w1') + mbImg('wall','mb-wall w2') + mbImg('king','mb-king') +
+      mbImg('castle','mb-castle') +
+      mbImg('wall','mb-wall') + mbImg('king','mb-king') +
       '<span class="mb-star s1">✦</span><span class="mb-star s2">✦</span><span class="mb-star s3">✦</span>' +
       (extra ? '<div class="mb-treasure">' + mbImg(extra) + '</div>' : '') + '</div>';
   }
