@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/014_imxu7l5uf.css","style"]
+:HL["/_next/static/chunks/18p5z77x0e0e7.css","style"]
 :HL["/_next/static/media/a2ad9851afd9a4d8-s.p.0jgv4ivu1938h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/af20f594d26ec4fd-s.p.06674-1f_j6ex.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d0c0bfa28634aa91-s.p.3dq6enaul-s3b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"ivrit-workbook-4-preview","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(landing)","h":96,"c":"$Q2"}]]
-0:{"b":"S7kE2fL6YiGOSaIoXTJGU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"PwFj9H67xs0uvSGFfL9K1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
