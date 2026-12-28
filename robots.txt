@@ -4,4 +4,4 @@ Disallow: /downloads/
 Disallow: /teachers
 Disallow: /preview-segol-05/
 
-Sitemap: https://123kriah.com/sitemap.xml
+Sitemap: http://localhost:3000/sitemap.xml
